@@ -1,4 +1,4 @@
-package com.example.apartmentmanagement.controller;
+package com.example.apartmentmanagement.controller.tenants;
 
 import com.example.apartmentmanagement.dto.*;
 import com.example.apartmentmanagement.dto.tenant.TenantRequestDto;
@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/tenants")
+@RequestMapping("/api/v1/tenants")
 @RequiredArgsConstructor
 public class TenantController {
     private final TenantService tenantService;

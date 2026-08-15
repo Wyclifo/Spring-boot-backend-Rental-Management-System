@@ -1,4 +1,4 @@
-package com.example.apartmentmanagement.util;
+package com.example.apartmentmanagement.util.seed;
 
 import com.example.apartmentmanagement.model.Permission;
 import com.example.apartmentmanagement.model.Role;

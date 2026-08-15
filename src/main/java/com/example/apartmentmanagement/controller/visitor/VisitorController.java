@@ -8,6 +8,7 @@ import com.example.apartmentmanagement.service.receipts.VisitorPassPdfService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,6 +24,7 @@ public class VisitorController {
     // =========================
     // REGISTER VISITOR
     // =========================
+    @PreAuthorize("hasAuthority('VISITOR_REGISTER')")
     @PostMapping
     public ResponseEntity<VisitorResponseDTO> register(@RequestBody VisitorRequestDTO dto) {
         return ResponseEntity.ok(visitorService.registerVisitor(dto));
@@ -31,6 +33,7 @@ public class VisitorController {
     // =========================
     // CHECK-IN
     // =========================
+    @PreAuthorize("hasAuthority('VISITOR_CHECKIN')")
     @PostMapping("/check-in")
     public ResponseEntity<VisitorLogResponseDTO> checkIn(@RequestBody VisitorLogRequestDTO dto) {
         return ResponseEntity.ok(visitorService.checkIn(dto));
@@ -39,6 +42,8 @@ public class VisitorController {
     // =========================
     // APPROVE VISITOR
     // =========================
+
+    @PreAuthorize("hasAuthority('VISITOR_APPROVE')")
     @PutMapping("/{logId}/approve")
     public ResponseEntity<VisitorLogResponseDTO> approve(
             @PathVariable Long logId,
@@ -50,6 +55,7 @@ public class VisitorController {
     // =========================
     // DENY VISITOR
     // =========================
+    @PreAuthorize("hasAuthority('VISITOR_DENY')")
     @PutMapping("/{logId}/deny")
     public ResponseEntity<VisitorLogResponseDTO> deny(
             @PathVariable Long logId,
@@ -61,6 +67,7 @@ public class VisitorController {
     // =========================
     // CHECK-OUT
     // =========================
+    @PreAuthorize("hasAuthority('VISITOR_CHECKOUT')")
     @PutMapping("/check-out")
     public ResponseEntity<VisitorLogResponseDTO> checkOut(@RequestBody CheckOutDTO dto) {
         return ResponseEntity.ok(visitorService.checkOut(dto));
@@ -69,6 +76,7 @@ public class VisitorController {
     // =========================
     // HISTORY
     // =========================
+    @PreAuthorize("hasAuthority('VISITOR_VIEW_HISTORY')")
     @GetMapping("/history/{visitorId}")
     public ResponseEntity<List<VisitorLogResponseDTO>> history(@PathVariable Long visitorId) {
         return ResponseEntity.ok(visitorService.getVisitorHistory(visitorId));
@@ -77,6 +85,7 @@ public class VisitorController {
     // =========================
     // PDF PASS
     // =========================
+    @PreAuthorize("hasAuthority('VISITOR_GENERATE_PASS')")
     @GetMapping("/pass/{logId}")
     public ResponseEntity<byte[]> generatePass(@PathVariable Long logId) {
 
@@ -94,6 +103,7 @@ public class VisitorController {
     // =========================
     // QR GENERATION
     // =========================
+    @PreAuthorize("hasAuthority('VISITOR_QR_GENERATE')")
     @GetMapping("/qr/{logId}")
     public ResponseEntity<byte[]> getQr(@PathVariable Long logId) {
         return ResponseEntity.ok()
@@ -104,6 +114,7 @@ public class VisitorController {
     // =========================
     // QR CHECK-IN
     // =========================
+    @PreAuthorize("hasAuthority('VISITOR_QR_CHECKIN')")
     @PostMapping("/check-in/qr/{logId}")
     public ResponseEntity<VisitorLogResponseDTO> qrCheckIn(@PathVariable Long logId) {
         return ResponseEntity.ok(visitorService.checkInByQr(logId));

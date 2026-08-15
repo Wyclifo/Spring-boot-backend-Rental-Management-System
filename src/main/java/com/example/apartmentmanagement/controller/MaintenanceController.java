@@ -10,6 +10,7 @@ import com.example.apartmentmanagement.service.domain.MaintainanceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -22,6 +23,7 @@ public class MaintenanceController {
     // =========================
     // Create Maintenance Request
     // =========================
+    @PreAuthorize("hasAuthority('MAINTENANCE_CREATE')")
     @PostMapping("/request")
     public ResponseEntity<MaintenanceResponseDTO> create(
             @RequestBody MaintenanceRequestDTO dto) {
@@ -34,6 +36,7 @@ public class MaintenanceController {
     // =========================
     // Assign Technician
     // =========================
+    @PreAuthorize("hasAuthority('MAINTENANCE_ASSIGN')")
     @PostMapping("/assign")
     public ResponseEntity<MaintenanceResponseDTO> assign(
             @RequestBody MaintenanceAssignmentDTO dto) {
@@ -46,6 +49,7 @@ public class MaintenanceController {
     // =========================
     // Update Request
     // =========================
+    @PreAuthorize("hasAuthority('MAINTENANCE_UPDATE')")
     @PutMapping("/update/{id}")
     public ResponseEntity<MaintenanceResponseDTO> update(
             @PathVariable Long id,
@@ -59,6 +63,7 @@ public class MaintenanceController {
     // =========================
     // Get All Requests
     // =========================
+    @PreAuthorize("hasAuthority('MAINTENANCE_VIEW_ALL')")
     @GetMapping
     public ResponseEntity<List<MaintenanceResponseDTO>> all() {
 
@@ -68,6 +73,7 @@ public class MaintenanceController {
     // =========================
     // Get Requests By Tenant
     // =========================
+    @PreAuthorize("hasAuthority('MAINTENANCE_VIEW_TENANT')")
     @GetMapping("/tenant/{tenantId}")
     public ResponseEntity<List<MaintenanceResponseDTO>> byTenant(
             @PathVariable Long tenantId) {
@@ -78,6 +84,7 @@ public class MaintenanceController {
     // =========================
     // Get Requests By Status
     // =========================
+    @PreAuthorize("hasAuthority('MAINTENANCE_VIEW_STATUS')")
     @GetMapping("/status/{status}")
     public ResponseEntity<List<MaintenanceResponseDTO>> byStatus(
             @PathVariable MaintenanceRequest.MaintenanceStatus status) {

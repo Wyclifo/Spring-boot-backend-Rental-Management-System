@@ -9,10 +9,7 @@ import com.example.apartmentmanagement.model.Lease;
 import com.example.apartmentmanagement.model.Tenant;
 import com.example.apartmentmanagement.model.Unit;
 import com.example.apartmentmanagement.model.User;
-import com.example.apartmentmanagement.repository.LeaseRepository;
-import com.example.apartmentmanagement.repository.TenantRepository;
-import com.example.apartmentmanagement.repository.UnitRepository;
-import com.example.apartmentmanagement.repository.UserRepository;
+import com.example.apartmentmanagement.repository.*;
 import com.example.apartmentmanagement.service.domain.TenantService;
 import com.example.apartmentmanagement.util.TenantMapper;
 import jakarta.persistence.EntityNotFoundException;
@@ -30,6 +27,9 @@ public class TenantServiceImpl  implements TenantService {
     private final UserRepository userRepository;
     private final UnitRepository unitRepository;
     private final LeaseRepository leaseRepository;
+    private final ComplaintRepository complaintRepository;
+    private final MaintenanceRequestRepository maintenanceRequestRepository;
+
 
     @Override
     public TenantResponseDto registerTenant(TenantRequestDto request) {
@@ -85,11 +85,16 @@ public class TenantServiceImpl  implements TenantService {
     }
 
     @Override
+    @Transactional
     public void deleteTenant(Long id) {
 
         Tenant tenant = tenantRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Tenant not found"));
 
+        // delete dependent records first
+        complaintRepository.deleteAllByTenant_Id(id);
+        maintenanceRequestRepository.deleteAllByTenant_Id(id);
+        leaseRepository.deleteAllByTenant_Id(id);
         tenantRepository.delete(tenant);
     }
 

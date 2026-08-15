@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,7 +23,7 @@ import java.util.List;
 public class ExpenseController {
     private final ExpenseService expenseService;
 
-
+    @PreAuthorize("hasAuthority('EXPENSE_CREATE')")
     @PostMapping
     public ResponseEntity<ExpenseResponseDTO> createExpense(
             @Valid @RequestBody ExpenseRequestDTO request) {
@@ -34,7 +35,7 @@ public class ExpenseController {
                 .body(response);
     }
 
-
+    @PreAuthorize("hasAuthority('EXPENSE_UPDATE')")
     @PutMapping("/{id}")
     public ResponseEntity<ExpenseResponseDTO> updateExpense(
             @PathVariable Long id,
@@ -45,7 +46,7 @@ public class ExpenseController {
         );
     }
 
-
+    @PreAuthorize("hasAuthority('EXPENSE_VIEW_SINGLE')")
     @GetMapping("/{id}")
     public ResponseEntity<ExpenseResponseDTO> getExpense(
             @PathVariable Long id) {
@@ -55,7 +56,7 @@ public class ExpenseController {
         );
     }
 
-
+    @PreAuthorize("hasAuthority('EXPENSE_VIEW_ALL')")
     @GetMapping
     public ResponseEntity<List<ExpenseResponseDTO>> getAllExpenses() {
 
@@ -64,7 +65,7 @@ public class ExpenseController {
         );
     }
 
-
+    @PreAuthorize("hasAuthority('EXPENSE_DELETE')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteExpense(
             @PathVariable Long id) {
@@ -74,7 +75,7 @@ public class ExpenseController {
         return ResponseEntity.noContent().build();
     }
 
-
+    @PreAuthorize("hasAuthority('EXPENSE_VIEW_REPORT')")
     @GetMapping("/reports/monthly")
     public ResponseEntity<MonthlyExpenseReportDTO> getMonthlyReport(
 

@@ -15,7 +15,7 @@ public interface UserService {
     );
 
     void deactivateUser(Long userId);
-
+    void activateUser(Long userId);
     UserResponse assignRole(
             Long userId,
             String roleName

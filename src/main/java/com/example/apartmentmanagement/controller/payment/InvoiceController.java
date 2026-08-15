@@ -5,6 +5,7 @@ import com.example.apartmentmanagement.dto.invoice.InvoiceResponseDTO;
 import com.example.apartmentmanagement.service.domain.InvoiceService;
 import com.example.apartmentmanagement.util.ApiResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -15,6 +16,7 @@ public class InvoiceController {
     private final InvoiceService invoiceService;
 
     //  Generate invoice
+    @PreAuthorize("hasAuthority('INVOICE_GENERATE')")
     @PostMapping("/generate")
     public ApiResponse<InvoiceResponseDTO> generate(@RequestBody InvoiceRequestDTO dto) {
         InvoiceResponseDTO response = invoiceService.generateInvoice(dto);
@@ -25,7 +27,8 @@ public class InvoiceController {
         );
     }
 
-    // 📄 Get all invoices
+    //  Get all invoices
+    @PreAuthorize("hasAuthority('INVOICE_VIEW_ALL')")
     @GetMapping
     public ApiResponse<List<InvoiceResponseDTO>> getAll() {
 
@@ -39,6 +42,8 @@ public class InvoiceController {
     }
 
     //  Get invoice by ID
+
+    @PreAuthorize("hasAuthority('INVOICE_VIEW_SINGLE')")
     @GetMapping("/{id}")
     public ApiResponse<InvoiceResponseDTO> getById(@PathVariable Long id) {
         InvoiceResponseDTO invoice = invoiceService.getInvoiceById(id);
@@ -50,6 +55,7 @@ public class InvoiceController {
     }
 
     // Mark invoice as paid
+    @PreAuthorize("hasAuthority('INVOICE_MARK_PAID')")
     @PutMapping("/{id}/pay")
     public ApiResponse<InvoiceResponseDTO> markAsPaid(@PathVariable Long id) {
 
@@ -63,6 +69,7 @@ public class InvoiceController {
     }
 
     // Update overdue invoices (scheduler trigger endpoint)
+    @PreAuthorize("hasAuthority('INVOICE_UPDATE_OVERDUE')")
     @PostMapping("/update-overdue")
     public ApiResponse<String> updateOverdue() {
         invoiceService.updateOverdueInvoices();

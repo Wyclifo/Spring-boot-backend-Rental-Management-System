@@ -17,4 +17,6 @@ public interface UnitRepository   extends JpaRepository<Unit, Long> {
     boolean existsByUnitNumber(String unitNumber);
 
     long countByStatus(Unit.UnitStatus status);
+
+    boolean existsByBlockId(Long blockId);
 }

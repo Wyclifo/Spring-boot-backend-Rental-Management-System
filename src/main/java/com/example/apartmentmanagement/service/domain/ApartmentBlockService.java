@@ -1,6 +1,7 @@
 package com.example.apartmentmanagement.service.domain;
 
 
+import com.example.apartmentmanagement.dto.apartment.ApartmentBlockPatchDto;
 import com.example.apartmentmanagement.dto.apartment.ApartmentBlockRequestDto;
 import com.example.apartmentmanagement.dto.apartment.ApartmentBlockResponseDto;
 
@@ -14,4 +15,5 @@ public interface ApartmentBlockService {
     ApartmentBlockResponseDto getBlock(Long id);
 
     void deleteBlock(Long id);
+    ApartmentBlockResponseDto patchBlock(Long id, ApartmentBlockPatchDto dto);
 }

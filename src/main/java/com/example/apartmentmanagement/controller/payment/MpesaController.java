@@ -2,6 +2,7 @@ package com.example.apartmentmanagement.controller.payment;
 
 import com.example.apartmentmanagement.service.mpesa.MpesaService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -13,7 +14,7 @@ import java.math.BigDecimal;
 @RequiredArgsConstructor
 public class MpesaController {
     private final MpesaService mpesaService;
-
+    @PreAuthorize("hasAuthority('MPESA_STK_PUSH')")
     @PostMapping("/stk-push")
     public String stkPush(
             @RequestParam String phone,

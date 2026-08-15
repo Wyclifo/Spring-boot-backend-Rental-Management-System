@@ -89,7 +89,10 @@ public class AuthService {
         // 1. Fetch user
         User user = userRepository.findByEmail(request.getEmail().trim().toLowerCase())
                 .orElseThrow(() -> new RuntimeException("Invalid credentials"));
-
+        // 2. Check if user is active BEFORE password verification (optional order optimization)
+        if (user.getActive() == null || !user.getActive()) {
+            throw new RuntimeException("User account is deactivated");
+        }
         // 2. Validate password
         boolean matches = passwordEncoder.matches(
                 request.getPassword(),
@@ -108,7 +111,17 @@ public class AuthService {
         user.setLastLogin(LocalDateTime.now());
         userRepository.save(user);
 
-        return new LoginResponse(token);
+        String role = user.getRoles()
+                .stream()
+                .findFirst()
+                .map(Role::getName)
+                .orElse("USER");
+
+        return new LoginResponse(
+                token,
+                user.getEmail(),
+                role
+        );
     }
 
     public void sendResetToken(String email) {

@@ -1,5 +1,6 @@
 package com.example.apartmentmanagement.service;
 
+import com.example.apartmentmanagement.dto.unit.UnitPatchRequestDto;
 import com.example.apartmentmanagement.dto.unit.UnitRequestDto;
 import com.example.apartmentmanagement.dto.unit.UnitResponseDto;
 import com.example.apartmentmanagement.model.ApartmentBlock;
@@ -8,7 +9,7 @@ import com.example.apartmentmanagement.repository.ApartmentBlockRepository;
 import com.example.apartmentmanagement.repository.UnitRepository;
 import com.example.apartmentmanagement.service.domain.UnitService;
 import org.springframework.stereotype.Service;
-
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -32,7 +33,6 @@ public class UnitServiceImpl implements UnitService {
         }
 
         Unit unit = new Unit();
-
         unit.setBlock(block);
         unit.setUnitNumber(dto.getUnitNumber());
         unit.setFloorNumber(dto.getFloorNumber());
@@ -113,4 +113,83 @@ public class UnitServiceImpl implements UnitService {
                 .toList();
     }
 
+
+    @Override
+    public UnitResponseDto patchUnit(Long unitId, UnitPatchRequestDto dto) {
+
+        Unit unit = unitRepository.findById(unitId)
+                .orElseThrow(() -> new RuntimeException("Unit not found"));
+        if (unit.getStatus() == Unit.UnitStatus.OCCUPIED) {
+            throw new RuntimeException("Occupied units cannot be modified");
+        }
+        // BLOCK UPDATE
+        if (dto.getBlockId() != null) {
+            ApartmentBlock block = blockRepository.findById(dto.getBlockId())
+                    .orElseThrow(() -> new RuntimeException("Block not found"));
+            unit.setBlock(block);
+        }
+
+        // UNIT NUMBER (with duplicate check)
+        if (dto.getUnitNumber() != null) {
+
+            if (!dto.getUnitNumber().equals(unit.getUnitNumber())
+                    && unitRepository.existsByUnitNumber(dto.getUnitNumber())) {
+                throw new RuntimeException("Unit already exists");
+            }
+
+            unit.setUnitNumber(dto.getUnitNumber());
+        }
+
+        // FLOOR
+        if (dto.getFloorNumber() != null) {
+            unit.setFloorNumber(dto.getFloorNumber());
+        }
+
+        // BEDROOMS
+        if (dto.getBedrooms() != null) {
+            unit.setBedrooms(dto.getBedrooms());
+        }
+
+        // BATHROOMS
+        if (dto.getBathrooms() != null) {
+            unit.setBathrooms(dto.getBathrooms());
+        }
+
+        // RENT
+        if (dto.getMonthlyRent() != null) {
+            unit.setMonthlyRent(BigDecimal.valueOf(dto.getMonthlyRent()));
+        }
+
+        // STATUS (safe enum handling)
+        if (dto.getStatus() != null) {
+            try {
+                unit.setStatus(Unit.UnitStatus.valueOf(dto.getStatus()));
+            } catch (IllegalArgumentException e) {
+                throw new RuntimeException("Invalid status value");
+            }
+        }
+
+        Unit saved = unitRepository.save(unit);
+
+        return map(saved);
+    }
+
+    @Override
+    public void deleteUnit(Long unitId) {
+
+        Unit unit = unitRepository.findById(unitId)
+                .orElseThrow(() -> new RuntimeException("Unit not found"));
+
+        // OPTIONAL BUSINESS RULE (recommended)
+        if (unit.getStatus() == Unit.UnitStatus.OCCUPIED) {
+            throw new RuntimeException("Cannot delete an occupied unit");
+        }
+
+
+        try {
+            unitRepository.delete(unit);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

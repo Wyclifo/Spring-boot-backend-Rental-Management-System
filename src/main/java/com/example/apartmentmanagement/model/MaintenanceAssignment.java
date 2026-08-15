@@ -2,6 +2,8 @@ package com.example.apartmentmanagement.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "maintenance_assignments")
@@ -29,6 +31,8 @@ public class MaintenanceAssignment {
 
     @Column(name = "completion_date")
     private LocalDateTime completionDate;
+
+
 
     @PrePersist
     protected void onCreate() {

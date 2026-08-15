@@ -110,7 +110,18 @@ public class UserServiceImplementation implements UserService {
 
         userRepository.save(user);
     }
+    @Override
+    public void activateUser(Long userId) {
 
+        User user = userRepository
+                .findById(userId)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found"));
+
+        user.setActive(true);
+
+        userRepository.save(user);
+    }
     @Override
     public UserResponse assignRole(
             Long userId,

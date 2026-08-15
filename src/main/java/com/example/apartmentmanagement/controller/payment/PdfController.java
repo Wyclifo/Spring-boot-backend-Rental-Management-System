@@ -4,6 +4,7 @@ import com.example.apartmentmanagement.repository.PaymentRepository;
 import com.example.apartmentmanagement.service.receipts.ReceiptPdfService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,6 +16,7 @@ public class PdfController {
   private final PaymentRepository paymentRepository;
   private final ReceiptPdfService receiptPdfService;
 
+    @PreAuthorize("hasAuthority('RECEIPT_DOWNLOAD')")
     @GetMapping("/receipt/{paymentId}")
     public ResponseEntity<byte[]> downloadReceipt(@PathVariable Long paymentId) {
 

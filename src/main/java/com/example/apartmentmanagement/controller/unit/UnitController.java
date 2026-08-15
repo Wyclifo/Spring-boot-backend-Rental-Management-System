@@ -1,6 +1,7 @@
-package com.example.apartmentmanagement.controller;
+package com.example.apartmentmanagement.controller.unit;
 
 
+import com.example.apartmentmanagement.dto.unit.UnitPatchRequestDto;
 import com.example.apartmentmanagement.dto.unit.UnitRequestDto;
 import com.example.apartmentmanagement.service.domain.UnitService;
 import com.example.apartmentmanagement.util.ApiResponse;
@@ -9,7 +10,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/units")
+@RequestMapping("/api/v1/units")
 @RequiredArgsConstructor
 public class UnitController {
     private final UnitService unitService;
@@ -87,6 +88,34 @@ public class UnitController {
                 true,
                 "Reserved units fetched successfully",
                 unitService.getReservedUnits()
+        );
+    }
+
+
+    @PreAuthorize("hasAuthority('UNIT_UPDATE')")
+    @PatchMapping("/{id}")
+    public ApiResponse<?> patchUnit(
+            @PathVariable Long id,
+            @RequestBody UnitPatchRequestDto dto
+    ) {
+        return new ApiResponse<>(
+                true,
+                "Unit updated successfully",
+                unitService.patchUnit(id, dto)
+        );
+    }
+
+
+    @PreAuthorize("hasAuthority('UNIT_DELETE')")
+    @DeleteMapping("/{id}")
+    public ApiResponse<?> deleteUnit(@PathVariable Long id) {
+
+        unitService.deleteUnit(id);
+
+        return new ApiResponse<>(
+                true,
+                "Unit deleted successfully",
+                null
         );
     }
 }

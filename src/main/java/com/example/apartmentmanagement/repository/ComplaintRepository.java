@@ -9,6 +9,7 @@ public interface ComplaintRepository  extends JpaRepository<Complaint, Long> {
 
     List<Complaint> findByStatus(Complaint.ComplaintStatus status);
 
-    List<Complaint> findByAssignedToId(Long userId);
+
     long countByStatus(Complaint.ComplaintStatus status);
+    void deleteAllByTenant_Id(Long tenantId);
 }

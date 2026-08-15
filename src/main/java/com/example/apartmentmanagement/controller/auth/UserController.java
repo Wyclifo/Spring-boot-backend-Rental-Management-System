@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/v1/users")
 
 public class UserController {
     private final UserServiceImplementation userServiceImplementation;
@@ -44,6 +44,14 @@ public class UserController {
     ) {
         userServiceImplementation.deactivateUser(id);
     }
+    @PreAuthorize("hasAuthority('USER_ACTIVATE')")
+    @PutMapping("/{id}/activate")
+    public void activateUser(
+            @PathVariable Long id
+    ) {
+        userServiceImplementation.activateUser(id);
+    }
+
     @PreAuthorize("hasAuthority('ROLE_ASSIGN')")
     @PutMapping("/{id}/assign-role/{role}")
     public UserResponse assignRole(
@@ -66,4 +74,6 @@ public class UserController {
     public List<UserResponse> getAllUsers() {
         return userServiceImplementation.getAllUsers();
     }
+
+
 }

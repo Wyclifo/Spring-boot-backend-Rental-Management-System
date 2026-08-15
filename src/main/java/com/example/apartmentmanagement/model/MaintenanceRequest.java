@@ -4,6 +4,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 
 @Entity
 @Table(name = "maintenance_requests")
@@ -61,6 +62,12 @@ public class MaintenanceRequest {
             this.priority = Priority.MEDIUM;
         }
     }
+    // MaintenanceAssignment
+    @OneToOne(mappedBy = "maintenanceRequest",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    private MaintenanceAssignment assignment;
+
     public enum Priority {
         LOW,
         MEDIUM,

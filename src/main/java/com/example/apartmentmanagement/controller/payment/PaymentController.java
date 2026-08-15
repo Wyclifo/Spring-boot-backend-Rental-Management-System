@@ -5,6 +5,7 @@ import com.example.apartmentmanagement.dto.payment.PaymentResponseDTO;
 import com.example.apartmentmanagement.service.domain.PaymentService;
 import com.example.apartmentmanagement.util.ApiResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,7 +15,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PaymentController {
     private final PaymentService paymentService;
-
+    @PreAuthorize("hasAuthority('PAYMENT_PROCESS')")
     @PostMapping("/pay")
     public ApiResponse<PaymentResponseDTO> pay(@RequestBody PaymentRequestDTO dto) {
 
@@ -26,6 +27,7 @@ public class PaymentController {
                 response
         );
     }
+    @PreAuthorize("hasAuthority('PAYMENT_VIEW_INVOICE')")
     @GetMapping("/invoice/{invoiceId}")
     public ApiResponse<List<PaymentResponseDTO>> getByInvoice(@PathVariable Long invoiceId) {
 
@@ -37,7 +39,7 @@ public class PaymentController {
                 payments
         );
     }
-
+    @PreAuthorize("hasAuthority('PAYMENT_REVERSE')")
     @PutMapping("/reverse/{paymentId}")
     public ApiResponse<PaymentResponseDTO> reverse(@PathVariable Long paymentId) {
 

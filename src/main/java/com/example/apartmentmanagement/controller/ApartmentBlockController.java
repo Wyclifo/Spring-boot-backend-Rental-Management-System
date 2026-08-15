@@ -1,5 +1,6 @@
 package com.example.apartmentmanagement.controller;
 
+import com.example.apartmentmanagement.dto.apartment.ApartmentBlockPatchDto;
 import com.example.apartmentmanagement.dto.apartment.ApartmentBlockRequestDto;
 import com.example.apartmentmanagement.service.domain.ApartmentBlockService;
 import com.example.apartmentmanagement.util.ApiResponse;
@@ -8,7 +9,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/blocks")
+@RequestMapping("/api/v1/blocks")
 @RequiredArgsConstructor
 public class ApartmentBlockController {
 
@@ -56,6 +57,18 @@ public class ApartmentBlockController {
                 true,
                 "Block deleted successfully",
                 null
+        );
+    }
+    @PreAuthorize("hasAuthority('BLOCK_UPDATE')")
+    @PatchMapping("/{id}")
+    public ApiResponse<?> patchBlock(
+            @PathVariable Long id,
+            @RequestBody ApartmentBlockPatchDto dto
+    ) {
+        return new ApiResponse<>(
+                true,
+                "Block updated successfully",
+                blockService.patchBlock(id, dto)
         );
     }
 }
